@@ -1,0 +1,10 @@
+{
+  "accentColor": "",
+  "cssTheme": "Minimal",
+  "textFontFamily": "Microsoft YaHei UI",
+  "theme": "moonstone",
+  "enabledCssSnippets": [
+    "codeColor"
+  ],
+  "showRibbon": true
+}

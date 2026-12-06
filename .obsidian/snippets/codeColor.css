@@ -1,0 +1,91 @@
+/* ========================================================
+ * IntelliJ IDEA 风格代码高亮 (双模式完全对齐版)
+ * 适配：阅读模式 (Prism) & 实时预览/编辑模式 (CodeMirror 6)
+ * ======================================================== */
+
+/* ---------------- 亮色模式 (IDEA Default 风格) ---------------- */
+.theme-light {
+    --idea-base: #000000;          /* 基础黑色（普通变量、标识符） */
+    --idea-kw: #0033B3;            /* 关键字（public, class, for, if 等）深蓝 */
+    --idea-str: #067D17;           /* 字符串 绿色 */
+    --idea-num: #1750EB;           /* 数字 亮蓝 */
+    --idea-comment: #2fad3d;       /* 注释 灰色 */
+    --idea-method: #00627A;        /* 方法调用/函数名 青蓝 */
+    --idea-type: #000000;          /* 类型/类名（IDEA 亮色默认通常为黑色加粗或纯黑） */
+    --idea-punct: #000000;         /* 标点符号与括号 */
+}
+
+/* ---------------- 暗色模式 (Darcula 风格) ---------------- */
+.theme-dark {
+    --idea-base: #A9B7C6;          /* 浅灰 */
+    --idea-kw: #CC7832;            /* 关键字 橙色 */
+    --idea-str: #6A8759;           /* 字符串 浅绿 */
+    --idea-num: #6897BB;           /* 数字 青蓝 */
+    --idea-comment: #808080;       /* 注释 灰色 */
+    --idea-method: #FFC66D;        /* 方法调用 黄色 */
+    --idea-type: #A9B7C6;          /* 类型 */
+    --idea-punct: #A9B7C6;         /* 标点符号 */
+}
+
+/* ---------------- 1. 基础文字 / 普通变量 ---------------- */
+/* 编辑模式 (CM6) 与 阅读模式 */
+.cm-s-obsidian .cm-line,
+.markdown-rendered code,
+.markdown-rendered pre code,
+.cm-s-obsidian span.cm-variable,
+.cm-s-obsidian span.cm-variable-2,
+.cm-s-obsidian span.cm-property,
+.markdown-rendered .token.variable {
+    color: var(--idea-base) !important;
+}
+
+/* ---------------- 2. 关键字 (class, public, return, new, if, for...) ---------------- */
+.cm-s-obsidian span.cm-keyword,
+.markdown-rendered .token.keyword {
+    color: var(--idea-kw) !important;
+    font-weight: bold;
+}
+
+/* ---------------- 3. 方法名 / 函数调用 (.sort, .containsKey, .add...) ---------------- */
+.cm-s-obsidian span.cm-def,
+.cm-s-obsidian span.cm-callee,
+.markdown-rendered .token.function {
+    color: var(--idea-method) !important;
+}
+
+/* ---------------- 4. 类型 / 基础类型 (int, char, void 等) ---------------- */
+.cm-s-obsidian span.cm-type,
+.cm-s-obsidian span.cm-builtin,
+.markdown-rendered .token.class-name,
+.markdown-rendered .token.builtin {
+    color: var(--idea-kw) !important; /* int, char 等在 IDEA 中与关键字同色 */
+}
+
+/* ---------------- 5. 字符串 ---------------- */
+.cm-s-obsidian span.cm-string,
+.markdown-rendered .token.string {
+    color: var(--idea-str) !important;
+}
+
+/* ---------------- 6. 数字 / 布尔值 ---------------- */
+.cm-s-obsidian span.cm-number,
+.cm-s-obsidian span.cm-atom,
+.markdown-rendered .token.number,
+.markdown-rendered .token.boolean {
+    color: var(--idea-num) !important;
+}
+
+/* ---------------- 7. 注释 ---------------- */
+.cm-s-obsidian span.cm-comment,
+.markdown-rendered .token.comment {
+    color: var(--idea-comment) !important;
+    font-style: italic;
+}
+
+/* ---------------- 8. 标点符号与运算符 ---------------- */
+.cm-s-obsidian span.cm-operator,
+.cm-s-obsidian span.cm-punctuation,
+.markdown-rendered .token.operator,
+.markdown-rendered .token.punctuation {
+    color: var(--idea-punct) !important;
+}

@@ -1,0 +1,88 @@
+# ============================================================
+#  Obsidian 笔记库 .gitignore
+#  原则：只排除「内容无关 / 本机专属 / 可自动重建」的东西
+#        笔记(.md)、图片(images/)、画图(.excalidraw)、
+#        插件配置(data.json / manifest.json)一律保留
+# ============================================================
+
+# ---------- Obsidian 本地状态（每台机器都不同，提交后必冲突）----------
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache/
+.obsidian/*.log
+
+# ---------- 回收站 / 已删除笔记 ----------
+.trash/
+.obsidian/trash/
+
+# ---------- 插件的运行缓存与临时状态 ----------
+# 只忽略缓存和日志，插件本体与配置保留，换机器克隆后可直接用
+.obsidian/plugins/*/cache.json
+.obsidian/plugins/*/cache/
+.obsidian/plugins/*/reference-files/cache.json
+.obsidian/plugins/*/*.log
+.obsidian/plugins/*/*-states.json
+.obsidian/plugins/*/backup/
+.obsidian/plugins/*/backups/
+
+# ---------- 操作系统垃圾文件 ----------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+.fseventsd
+Thumbs.db
+ehthumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# ---------- 编辑器 / IDE 临时文件 ----------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.#*
+\#*#
+*.tmp
+*.temp
+~$*
+.~lock.*
+*.bak
+*.orig
+*.rej
+
+# ---------- 笔记中可能附带的代码产物 ----------
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+dist/
+build/
+out/
+target/
+coverage/
+*.class
+*.log
+.env
+.env.*
+!.env.example
+
+# ============================================================
+#  可选开关（按需取消注释）
+# ============================================================
+# 1) 不想上传插件本体（main.js/styles.css 共约 7MB）：
+#    克隆后需在 Obsidian 里重新安装插件，data.json 配置仍会保留
+# .obsidian/plugins/*/main.js
+# .obsidian/plugins/*/styles.css
+# .obsidian/plugins/*/manifest.json
+#
+# 2) 不想公开自己的界面主题/代码片段：
+# .obsidian/themes/
+# .obsidian/snippets/
+#
+# 3) 图片体积较大（本库约 70MB）时，改用 Git LFS 管理：
+# *.png filter=lfs diff=lfs merge=lfs -text
+# *.jpg filter=lfs diff=lfs merge=lfs -text
